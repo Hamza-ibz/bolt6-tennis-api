@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bolt6.example/schemas/match_data.schema.json",
+  "title": "Bolt6 Tennis Match Events (Flat Rows)",
+  "type": "array",
+  "description": "Each item represents a single point in a tennis match with flattened match and player metadata.",
+  "items": {
+    "type": "object",
+    "required": [
+      "match_code",
+      "date",
+      "tournament",
+      "surface",
+      "best_of",
+      "player1_wta_id",
+      "player1_name",
+      "player1_handedness",
+      "player1_country",
+      "player2_wta_id",
+      "player2_name",
+      "player2_handedness",
+      "player2_country",
+      "set_no",
+      "game_no",
+      "point_no_in_game",
+      "server_wta_id",
+      "returner_wta_id",
+      "serve_number",
+      "serve_direction",
+      "serve_in",
+      "winner_wta_id",
+      "point_end",
+      "rally_shots",
+      "is_break_point",
+      "is_game_point",
+      "is_set_point"
+    ],
+    "properties": {
+      "match_code": {
+        "type": "string",
+        "description": "Human-readable match code (e.g., EXO-1001)."
+      },
+      "date": {
+        "type": "string",
+        "format": "date",
+        "description": "Match date (YYYY-MM-DD)."
+      },
+      "tournament": {
+        "type": "string",
+        "description": "Tournament or event name."
+      },
+      "surface": {
+        "type": "string",
+        "enum": [
+          "Hard",
+          "Clay",
+          "Grass",
+          "Carpet"
+        ],
+        "description": "Court surface type."
+      },
+      "best_of": {
+        "type": "integer",
+        "enum": [
+          1,
+          3,
+          5
+        ],
+        "description": "Best-of format in sets."
+      },
+      "player1_wta_id": {
+        "type": "string",
+        "description": "WTA identifier for first-listed player."
+      },
+      "player1_name": {
+        "type": "string",
+        "description": "First-listed player's full name."
+      },
+      "player1_handedness": {
+        "type": "string",
+        "enum": [
+          "R",
+          "L"
+        ],
+        "description": "R=Right-handed, L=Left-handed."
+      },
+      "player1_country": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 3,
+        "description": "Three-letter country code."
+      },
+      "player2_wta_id": {
+        "type": "string",
+        "description": "WTA identifier for second-listed player."
+      },
+      "player2_name": {
+        "type": "string",
+        "description": "Second-listed player's full name."
+      },
+      "player2_handedness": {
+        "type": "string",
+        "enum": [
+          "R",
+          "L"
+        ],
+        "description": "R=Right-handed, L=Left-handed."
+      },
+      "player2_country": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 3,
+        "description": "Three-letter country code."
+      },
+      "set_no": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Set number (1-based)."
+      },
+      "game_no": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Game number within the set (1-based)."
+      },
+      "point_no_in_game": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Point number within the game (1-based)."
+      },
+      "server_wta_id": {
+        "type": "string",
+        "description": "WTA ID of server for this point."
+      },
+      "returner_wta_id": {
+        "type": "string",
+        "description": "WTA ID of returner for this point."
+      },
+      "serve_number": {
+        "type": "integer",
+        "enum": [
+          1,
+          2
+        ],
+        "description": "1=first serve, 2=second serve."
+      },
+      "serve_speed_kmh": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Serve speed in km/h (0 if unknown/not applicable)."
+      },
+      "serve_direction": {
+        "type": "string",
+        "enum": [
+          "T",
+          "Body",
+          "Wide"
+        ],
+        "description": "Intended serve direction."
+      },
+      "serve_in": {
+        "type": "boolean",
+        "description": "True if serve legally landed in; false if fault or invalid let."
+      },
+      "winner_wta_id": {
+        "type": "string",
+        "description": "WTA ID of the player who won the point."
+      },
+      "point_end": {
+        "type": "string",
+        "enum": [
+          "ace",
+          "server_winner",
+          "returner_winner",
+          "double_fault",
+          "let_or_fault"
+        ],
+        "description": "How the point ended."
+      },
+      "rally_shots": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Number of ball contacts after a legal serve (0 for ace/service winner/double fault)."
+      },
+      "is_break_point": {
+        "type": "boolean",
+        "description": "Whether the point began as a break point."
+      },
+      "is_game_point": {
+        "type": "boolean",
+        "description": "Whether the point began as a game point."
+      },
+      "is_set_point": {
+        "type": "boolean",
+        "description": "Whether the point began as a set point."
+      }
+    },
+    "additionalProperties": false
+  }
+}
